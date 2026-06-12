@@ -1,0 +1,51 @@
+{
+  "name": "@weird-science/backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows native backend for Weird Science AI — ComfyUI integration, GPU detection, model management",
+  "main": "dist/index.js",
+  "bin": {
+    "weird-science": "./dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && esbuild src/index.ts --bundle --platform=node --target=node20 --outfile=dist/index.js --external:node:* --external:ws --external:fastify",
+    "start": "node dist/index.js",
+    "build:win": "npm run build && pkg dist/index.js --targets node20-win-x64 --output dist/weird-science.exe",
+    "postinstall": "node scripts/postinstall.js"
+  },
+  "dependencies": {
+    "fastify": "^4.26.0",
+    "@fastify/cors": "^8.4.0",
+    "@fastify/websocket": "^8.3.0",
+    "@fastify/static": "^7.0.0",
+    "fastify-type-provider-typebox": "^0.1.0",
+    "@sinclair/typebox": "^0.32.0",
+    "axios": "^1.6.0",
+    "ws": "^8.16.0",
+    "chokidar": "^3.6.0",
+    "node-machine-id": "^1.1.12",
+    "systeminformation": "^5.21.0",
+    "nvidia-query": "^1.0.0",
+    "conf": "^12.0.0",
+    "ora": "^7.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.0",
+    "@types/ws": "^8.5.0",
+    "@types/conf": "^10.0.0",
+    "tsx": "^4.7.0",
+    "esbuild": "^0.20.0",
+    "pkg": "^5.8.0",
+    "eslint": "^8.56.0"
+  },
+  "pkg": {
+    "scripts": "dist/**/*.js",
+    "assets": [
+      "config/**/*",
+      "workflows/**/*",
+      "scripts/**/*"
+    ]
+  }
+}

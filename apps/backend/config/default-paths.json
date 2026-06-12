@@ -1,0 +1,16 @@
+{
+  "comfyUiRoot": "C:\\AI_Tools\\ComfyUI",
+  "pythonExe": "C:\\AI_Tools\\ComfyUI\\python_embeded\\python.exe",
+  "comfyMainPy": "C:\\AI_Tools\\ComfyUI\\ComfyUI\\main.py",
+  "modelsCheckpoints": "C:\\AI_Tools\\ComfyUI\\models\\checkpoints",
+  "modelsLoras": "C:\\AI_Tools\\ComfyUI\\models\\loras",
+  "modelsUpscalers": "C:\\AI_Tools\\ComfyUI\\models\\upscalers",
+  "modelsControlNet": "C:\\AI_Tools\\ComfyUI\\models\\controlnet",
+  "modelsClipVision": "C:\\AI_Tools\\ComfyUI\\models\\clip_vision",
+  "modelsInsightFace": "C:\\AI_Tools\\ComfyUI\\models\\insightface",
+  "modelsHyperSwap": "C:\\AI_Tools\\ComfyUI\\models\\hyperswap",
+  "modelsAnimateDiff": "C:\\AI_Tools\\ComfyUI\\models\\animatediff",
+  "modelsEmbeddings": "C:\\AI_Tools\\ComfyUI\\models\\embeddings",
+  "outputDir": "C:\\AI_Tools\\ComfyUI\\output",
+  "tempDir": "C:\\AI_Tools\\ComfyUI\\temp"
+}

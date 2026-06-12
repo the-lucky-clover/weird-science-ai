@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-mono: "JetBrains Mono", "Fira Code", monospace;
+    --font-display: "Orbitron", "Rajdhani", sans-serif;
+  }
+
+  body {
+    @apply bg-black text-white antialiased;
+    font-family: var(--font-mono);
+  }
+
+  ::selection {
+    @apply bg-neon-cyan/30 text-neon-cyan;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-glass border border-glass-border rounded-2xl backdrop-blur-xl;
+    box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.1);
+  }
+
+  .glass-panel-neon {
+    @apply glass-panel;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3), inset 0 0 20px rgba(0, 240, 255, 0.05);
+  }
+
+  .neon-text {
+    @apply text-neon-cyan;
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.8), 0 0 40px rgba(0, 240, 255, 0.4);
+  }
+
+  .neon-border {
+    @apply border border-neon-cyan/30;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2), inset 0 0 15px rgba(0, 240, 255, 0.05);
+  }
+
+  .bento-card {
+    @apply glass-panel-neon p-6 transition-all duration-500 hover:scale-[1.02] hover:border-neon-cyan/50;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px currentColor;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}

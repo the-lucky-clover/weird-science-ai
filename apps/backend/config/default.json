@@ -1,0 +1,23 @@
+{
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3080",
+    "vramMb": 10240,
+    "vramTier": "mid",
+    "driverVersion": "551.52",
+    "computeCapability": "sm_86",
+    "recommendedRes": "768x512",
+    "recommendedBatch": 2
+  },
+  "defaults": {
+    "mode": "photo",
+    "steps": 25,
+    "cfg": 7,
+    "strength": 0.75,
+    "resolution": "768x512"
+  },
+  "server": {
+    "port": 4000,
+    "host": "0.0.0.0",
+    "authToken": ""
+  }
+}

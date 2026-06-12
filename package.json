@@ -1,0 +1,7 @@
+{
+  "name": "weird-science",
+  "version": "0.1.0",
+  "description": "Weird Science — local NSFW AI video platform (RTX 3080 backend + glassmorphic frontend)",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"]
+}

@@ -1,0 +1,79 @@
+{
+  "last_node_id": 150,
+  "last_link_id": 150,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "VideoLoader",
+      "pos": [100, 100],
+      "size": [320, 200],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [1, 2] }],
+      "widgets_values": ["target_video.mp4"]
+    },
+    {
+      "id": 2,
+      "type": "ReActorVideoFaceSwap",
+      "pos": [500, 100],
+      "size": [400, 300],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        { "name": "input_video", "type": "IMAGE" },
+        { "name": "input_face", "type": "IMAGE" },
+        { "name": "model", "type": "MODEL" },
+        { "name": "enabled", "type": "BOOLEAN" }
+      ],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [3] }],
+      "widgets_values": ["HyperSwap 1B", 0.8, 0.5, true]
+    },
+    {
+      "id": 3,
+      "type": "SaveVideo",
+      "pos": [1000, 100],
+      "size": [200, 200],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [{ "name": "images", "type": "IMAGE", "links": [3] }],
+      "widgets_values": ["weird-science-video-output.mp4", 30, "mp4"]
+    },
+    {
+      "id": 10,
+      "type": "LoadFaceSwapModel",
+      "pos": [100, 400],
+      "size": [320, 100],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "outputs": [{ "name": "MODEL", "type": "MODEL", "links": [4] }],
+      "widgets_values": ["hyperswap_1b_256.onnx"]
+    },
+    {
+      "id": 11,
+      "type": "VideoHelperSuite-Upscale",
+      "pos": [500, 400],
+      "size": [320, 120],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        { "name": "video", "type": "IMAGE", "links": [3] }
+      ],
+      "outputs": [{ "name": "IMAGE", "type": "IMAGE", "links": [] }],
+      "widgets_values": ["RealESRGAN_x4plus", 1.5]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "IMAGE"],
+    [2, 1, 0, 2, 2, "IMAGE"],
+    [3, 2, 0, 3, 0, "IMAGE"],
+    [4, 10, 0, 2, 2, "MODEL"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {}
+}
